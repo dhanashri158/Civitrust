@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CiviTrust+</title>
+</head>
+
+<body>
+
+    <h1>CiviTrust+ Dashboard</h1>
+
+    <button onclick="getPrediction()">Get Prediction</button>
+    <p id="result"></p>
+
+    <hr>
+
+    <h3>Chatbot</h3>
+    <input type="text" id="userInput" placeholder="Ask something..." />
+    <button onclick="sendMessage()">Send</button>
+    <p id="chatResponse"></p>
+
+    <script>
+        function getPrediction() {
+            fetch("http://127.0.0.1:5000/predict")
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("result").innerText =
+                    "Risk Level: " + data.risk_level +
+                    " | Score: " + data.risk_score;
+            });
+        }
+
+        function sendMessage() {
+            const msg = document.getElementById("userInput").value;
+
+            fetch("http://127.0.0.1:5000/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: msg })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("chatResponse").innerText =
+                    data.response;
+            });
+        }
+    </script>
+
+</body>
+</html>
